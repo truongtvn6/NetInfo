@@ -26,7 +26,7 @@ var MainMenuItems = []MenuItem{
 	{
 		Label: "Network Interfaces",
 		Value: "interfaces",
-		Desc:  "Show all network interfaces (IP, MAC, MTU, status)",
+		Desc:  "Show all network interfaces(IP, MAC, MTU, status)",
 	},
 	{
 		Label: "IP Information",
