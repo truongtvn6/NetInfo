@@ -14,7 +14,7 @@ var (
 	Success = color.New(color.FgGreen, color.Bold).SprintFunc()
 	Warning = color.New(color.FgYellow, color.Bold).SprintFunc()
 	Error   = color.New(color.FgRed, color.Bold).SprintFunc()
-	Info    = color.New(color.FgBlue, color.Bold).SprintFunc
+	Info    = color.New(color.FgBlue, color.Bold).SprintFunc()
 	
 	// Data colors
 	Primary   = color.New(color.FgWhite, color.Bold).SprintFunc()
