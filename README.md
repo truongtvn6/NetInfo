@@ -11,59 +11,85 @@ NetInfo is a cross-platform terminal tool (Windows/Linux) for viewing network in
 - Active Connections: list connections (TCP/UDP), listening ports, group by process
 - Ping: single host, multiple common hosts, and a simple connectivity test
 
-## Requirements
-- Go 1.20+ (recommended)
-- Windows: PowerShell available in PATH (default)
-- Linux: `iproute2` package for route/gateway info
+## Installation
 
-## Install / Build
+### Prerequisites
 
-### Windows (PowerShell)
+- Go 1.25.1 or newer
+- Git
+- Linux only: `iproute2` for gateway and routing information
+- Windows: PowerShell
+
+Verify the installed Go version:
+
+```bash
+go version
+git --version
+```
+
+### Windows
+
+Install Git and Go, then open PowerShell and run:
+
 ```powershell
-# Clone
-git clone https://github.com/<your-username>/NetInfo.git
+git clone https://github.com/truongtvn6/NetInfo.git
 cd NetInfo
-
-# Build executable
+go mod download
 go build -o netinfo.exe .
+.\netinfo.exe
+```
 
-# Run
-./netinfo.exe
+To run NetInfo from any directory, install it to your Go binary directory:
 
-# Or run without building
-go run .
-
-# Optional: install to GOPATH/bin to call from anywhere
+```powershell
 go install .
-$env:Path += ";$env:USERPROFILE\go\bin"
+$env:Path += ";$(go env GOPATH)\bin"
 netinfo
 ```
 
+To make the `PATH` change permanent, add `$(go env GOPATH)\bin` to your user environment variables.
+
 ### Ubuntu / Debian
+
+Install the system package and Go from a source that provides Go 1.25.1 or newer:
+
 ```bash
 sudo apt update
-sudo apt install -y git golang-go iproute2
-# (If the Go version is too old, consider: sudo snap install go --classic)
+sudo apt install -y git iproute2
+```
 
-# Clone and build
-git clone https://github.com/<your-username>/NetInfo.git
+Clone, download dependencies, and build:
+
+```bash
+git clone https://github.com/truongtvn6/NetInfo.git
 cd NetInfo
+go mod download
 go build -o netinfo .
-
-# Run
 ./netinfo
-# Some views (e.g., Active Connections / Listening Ports) may need sudo
-sudo ./netinfo
+```
 
-# Optional: install to PATH
-sudo mv netinfo /usr/local/bin/
-netinfo
+To install NetInfo for the current user:
 
-# Or install to GOPATH/bin
-go install .
-echo 'export PATH="$PATH:$(go env GOPATH)/bin"' >> ~/.bashrc
+```bash
+mkdir -p ~/.local/bin
+install -m 755 netinfo ~/.local/bin/netinfo
+echo 'export PATH="$PATH:$HOME/.local/bin"' >> ~/.bashrc
 source ~/.bashrc
 netinfo
+```
+
+Some connection or process views may require elevated privileges:
+
+```bash
+sudo netinfo
+```
+
+### Run from source
+
+After cloning the repository, you can start NetInfo without creating a binary:
+
+```bash
+go run .
 ```
 
 ## Usage
